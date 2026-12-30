@@ -1,0 +1,358 @@
+/* A state color is mixed with the text color because the light theme's own warn
+   and danger are too faint for 11 px words and 4 px bars; the mix keeps every
+   theme's hue and reads at 4.5:1 or more in Dark and Light. */
+.sc {
+  --sc-t1: var(--fg-1);
+  --sc-t2: var(--fg-2);
+  --sc-track: color-mix(in srgb, var(--fg-1) 18%, transparent);
+  --sc-hover: color-mix(in srgb, var(--fg-1) 7%, transparent);
+  --sc-ok: var(--ok);
+  --sc-mid: color-mix(in srgb, var(--warn) 68%, var(--fg-1));
+  --sc-low: color-mix(in srgb, var(--danger) 85%, var(--fg-1));
+  --sc-old: var(--fg-3);
+  display: grid;
+  row-gap: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: 16px;
+  color: var(--sc-t1);
+}
+.sc *,
+.sc *::before,
+.sc *::after {
+  box-sizing: border-box;
+}
+.sc ul,
+.sc li,
+.sc p,
+.sc dl,
+.sc dt,
+.sc dd {
+  margin: 0;
+  padding: 0;
+}
+.sc ul {
+  list-style: none;
+}
+.sc svg {
+  max-width: none;
+  color: inherit;
+}
+.sc button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+.sc :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.sc button:focus:not(:focus-visible) {
+  outline: none;
+}
+.sc section {
+  min-width: 0;
+}
+.sc-heads,
+.sc-row,
+.sc-line {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) 35px 50px;
+  column-gap: 7px;
+  align-items: center;
+}
+.sc-heads {
+  padding: 0 0 4px;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+}
+.sc-heads span:first-child {
+  grid-column: 1 / 3;
+  color: var(--sc-t2);
+}
+.sc-heads span + span {
+  text-align: end;
+}
+.sc-heads-pc span + span {
+  grid-column: 3 / -1;
+}
+.sc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sc-row {
+  width: calc(100% + 12px);
+  min-height: 26px;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+}
+.sc .sc-row {
+  margin-inline: -6px;
+}
+@media (hover: hover) {
+  .sc-row:not(.sc-flat):not(.sc-pc):hover,
+  .sc-pc:hover .sc-pcname {
+    background: var(--sc-hover);
+  }
+}
+.sc-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--sc-t1);
+  white-space: nowrap;
+}
+.sc-name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-row[aria-expanded="true"] .sc-name,
+.sc-wide {
+  grid-column: 1 / -1;
+}
+.sc .sc-two {
+  display: grid;
+  min-width: 0;
+}
+.sc-two > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-two > span + span {
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+  line-height: 14px;
+}
+.sc-gap {
+  flex: none;
+  width: 10px;
+}
+.sc-chev {
+  flex: none;
+  display: block;
+  color: var(--sc-t2);
+}
+.sc-row[aria-expanded="true"] .sc-chev {
+  transform: rotate(90deg);
+}
+.sc-lanes {
+  display: grid;
+  row-gap: 2px;
+  min-width: 0;
+}
+.sc-bar {
+  display: block;
+  height: 4px;
+  background: var(--sc-track);
+}
+.sc-lanes .sc-bar:not(:only-child) {
+  height: 3px;
+}
+.sc-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sc-ok);
+}
+.sc-bar[data-level="mid"] > span {
+  background: var(--sc-mid);
+}
+.sc-bar[data-level="low"] > span {
+  background: var(--sc-low);
+}
+.sc-bar[data-level="old"] > span {
+  background: var(--sc-old);
+}
+.sc-pct {
+  text-align: end;
+  color: var(--sc-t1);
+  font-variant-numeric: tabular-nums;
+}
+.sc-pct[data-level="low"] {
+  color: var(--sc-low);
+}
+.sc-pct[data-level="old"],
+.sc-pct[data-level="none"] {
+  color: var(--sc-t2);
+}
+.sc-time {
+  text-align: end;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-said {
+  grid-column: 2 / -1;
+  text-align: end;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+}
+.sc-line {
+  min-height: 22px;
+  padding: 2px 0;
+}
+.sc-label {
+  min-width: 0;
+  padding-inline-start: 16px;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-item[data-open]:not(.sc-computer):not(.sc-budget):not(:last-child) {
+  margin-bottom: 8px;
+}
+.sc .sc-note {
+  margin: 2px 0 6px;
+  padding-inline-start: 16px;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+  line-height: 14px;
+}
+.sc-budgets {
+  display: grid;
+  row-gap: 12px;
+}
+.sc-computers {
+  display: grid;
+  row-gap: 12px;
+}
+.sc-pc {
+  display: block;
+  padding: 4px 6px 6px;
+}
+.sc-pcname {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+  margin: -3px -6px;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+}
+.sc-pcname .sc-name {
+  font-weight: var(--weight-medium);
+}
+.sc-word {
+  margin-inline-start: auto;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+}
+.sc-word[data-level="mid"] {
+  color: var(--sc-mid);
+}
+.sc-word[data-level="low"] {
+  color: var(--sc-low);
+}
+.sc-word[data-level="old"] {
+  color: var(--sc-t2);
+}
+.sc-dials {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 56px;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.sc-dial {
+  display: grid;
+  justify-items: center;
+  --sc-k: var(--sc-ok);
+}
+.sc-dial > span {
+  margin-top: 2px;
+  color: var(--sc-t2);
+  font-size: var(--text-xs);
+  line-height: 14px;
+}
+.sc-dial svg {
+  display: block;
+  overflow: visible;
+}
+.sc-dial path {
+  fill: none;
+  stroke-width: 6;
+}
+.sc-dial .t {
+  stroke: var(--sc-track);
+}
+.sc-dial .b {
+  stroke: var(--sc-k);
+}
+.sc-dial text {
+  fill: var(--sc-t1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.sc-dial text.w {
+  font-size: var(--text-xs);
+}
+.sc-dial[data-level="mid"] {
+  --sc-k: var(--sc-mid);
+}
+.sc-dial[data-level="low"] {
+  --sc-k: var(--sc-low);
+}
+.sc-dial[data-level="old"] {
+  --sc-k: var(--sc-old);
+}
+.sc-dial[data-level="mid"] text {
+  fill: var(--sc-mid);
+}
+.sc-dial[data-level="low"] text {
+  fill: var(--sc-low);
+}
+.sc-dial[data-level="old"] text,
+.sc-dial[data-level="none"] text {
+  fill: var(--sc-t2);
+}
+.sc .sc-more {
+  display: grid;
+  row-gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: var(--text-xs);
+}
+.sc-more > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sc-more dt {
+  color: var(--sc-t2);
+}
+.sc-more dd {
+  margin: 0;
+  color: var(--sc-t2);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+@media (forced-colors: active) {
+  .sc-bar {
+    outline: 1px solid CanvasText;
+  }
+  .sc-bar > span {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .sc-dial .b {
+    stroke: CanvasText;
+  }
+  .sc-dial .t {
+    stroke: GrayText;
+  }
+  .sc-dial text {
+    fill: CanvasText;
+  }
+}
