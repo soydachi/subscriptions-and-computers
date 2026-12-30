@@ -1,6 +1,6 @@
 {
   "name": "soydachi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Subscriptions and computers",
   "reads": ["quota.snapshot", "computers.resources"],
   "placement": { "x": "left", "y": "top" }

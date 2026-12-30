@@ -1,6 +1,6 @@
 # Subscriptions and computers
 
-Every AI account's limits and resets, API budgets, and each computer's load, RAM and disk in one panel.
+Your AI accounts' limits and resets, your API budgets, and every computer's load, RAM and disk, together in one panel instead of one for limits and another for computers.
 
 ![The panel with stand-in accounts and computers](preview-dark.png)
 
