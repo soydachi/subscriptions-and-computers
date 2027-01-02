@@ -15,6 +15,9 @@
   font-size: var(--text-sm);
   line-height: 16px;
   color: var(--sc-t1);
+  /* Each row reaches 6 px past both sides. Left scrollable on the right, that
+     makes Windows draw a sideways scroll bar over the panel's last line. */
+  overflow-x: clip;
 }
 .sc *,
 .sc *::before,
